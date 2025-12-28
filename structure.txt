@@ -1,0 +1,50 @@
+app/
+  __init__.py
+
+  extensions/
+    database.py
+    login_manager.py
+    csrf.py
+    rate_limiter.py
+
+  models/
+    user.py
+    product.py
+    order.py
+    order_item.py
+    delivery.py
+
+  templates/
+    auth/
+      login.html
+      register.html
+    shop/
+      index.html
+      product.html
+    cart/
+      cart.html
+      checkout.html
+    orders/
+      orders.html
+      order_detail.html
+    admin/
+      dashboard.html
+      products.html
+      product_form.html
+      orders.html
+      order_detail.html
+    webhooks/
+      success.html
+      fail.html
+
+  services/
+    malum_client.py
+
+  static/
+    css/
+    js/
+    images/
+
+config.py
+migrations/
+run.py
