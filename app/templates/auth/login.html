@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Raqs Market</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="grid-pattern"></div>
+        
+        <section class="auth-card">
+            <div class="logo-container">
+                <h1>Raqs Market</h1>
+                <p class="tagline">We love curry</p>
+            </div>
+            
+            <h2>Sign In to Your Account</h2>
+            
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Google OAuth Button -->
+            <div class="oauth-section">
+                <a href="{{ url_for('auth.login_google') }}" class="btn-google">
+                    <i class="fab fa-google"></i>
+                    Continue with Google
+                </a>
+                <div class="divider">
+                    <span>or sign in with email</span>
+                </div>
+            </div>
+            
+            <!-- Email/Password Form -->
+            <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+                {{ form.hidden_tag() }}
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    {{ form.email(class="form-control", id="email", required=true, autofocus=true, autocomplete="email", placeholder="you@example.com") }}
+                    {% for error in form.email.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        {{ form.password(class="form-control", id="password", required=true, autocomplete="current-password", placeholder="••••••••") }}
+                        <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    {% for error in form.password.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                
+                <div class="form-options">
+                    <div class="checkbox">
+                        {{ form.remember(id="remember") }}
+                        <label for="remember">Keep me signed in</label>
+                    </div>
+                    <a href="{{ url_for('auth.forgot_password') }}" class="forgot-password">
+                        Forgot Password?
+                    </a>
+                </div>
+                
+                {{ form.submit(class="btn-primary", value="Sign In") }}
+            </form>
+            
+            <div class="auth-footer">
+                <p>
+                    New to Imperial Ether?
+                    <a href="{{ url_for('auth.register') }}">Create an Account</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="tosModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Terms of Service</h3>
+                <button class="modal-close" onclick="closeModal('tosModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <h4>Welcome to Imperial Ether</h4>
+                <p>These terms and conditions outline the rules and regulations for the use of Imperial Ether's Website, located at https://imperial-ether.com.</p>
+                
+                <h4>License</h4>
+                <p>Unless otherwise stated, Imperial Ether and/or its licensors own the intellectual property rights for all material on Imperial Ether. All intellectual property rights are reserved.</p>
+                
+                <h4>User Account</h4>
+                <p>You are responsible for maintaining the confidentiality of your account and password and for restricting access to your computer. You agree to accept responsibility for all activities that occur under your account.</p>
+                
+                <h4>Limitation of Liability</h4>
+                <p>In no event shall Imperial Ether, nor any of its officers, directors, and employees, be held liable for anything arising out of or in any way connected with your use of this Website.</p>
+                
+                <h4>Content Liability</h4>
+                <p>We shall not be hold responsible for any content that appears on your Website. You agree to protect and defend us against all claims that is rising on your Website.</p>
+                
+                <h4>Privacy Policy</h4>
+                <p>Please read our Privacy Policy which also governs your visit to our website.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Privacy Policy</h3>
+                <button class="modal-close" onclick="closeModal('privacyModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <h4>Information We Collect</h4>
+                <p>We collect information you provide directly to us, such as when you create an account, make a purchase, or contact us for support.</p>
+                
+                <h4>How We Use Your Information</h4>
+                <p>We use the information we collect to:
+                    <ul>
+                        <li>Provide, maintain, and improve our services</li>
+                        <li>Process transactions and send related information</li>
+                        <li>Send you technical notices, updates, and support messages</li>
+                        <li>Respond to your comments and questions</li>
+                    </ul>
+                </p>
+                
+                <h4>Information Sharing</h4>
+                <p>We do not share, sell, rent, or trade your personal information with third parties for their commercial purposes.</p>
+                
+                <h4>Security</h4>
+                <p>We take reasonable measures to help protect your personal information from loss, theft, misuse, and unauthorized access.</p>
+                
+                <h4>Your Choices</h4>
+                <p>You may update, correct, or delete your account information at any time by logging into your account.</p>
+                
+                <h4>Contact Us</h4>
+                <p>If you have any questions about this Privacy Policy, please contact us at privacy@imperial-ether.com.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.parentElement.querySelector('.toggle-password i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Add event listeners to terms links
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.terms-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (this.textContent.includes('Terms')) {
+                        openModal('tosModal');
+                    } else {
+                        openModal('privacyModal');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

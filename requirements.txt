@@ -41,3 +41,10 @@ click==8.1.7
 
 # Optional: better logging & debugging
 rich==13.7.0
+
+#redis
+redis==5.0.1
+
+#oauthgoogle
+google-auth
+google-auth-oauthlib

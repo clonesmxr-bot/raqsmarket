@@ -1,0 +1,64 @@
+<!-- templates/auth/verify_email.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Email - Roblox Limiteds Shop</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <main class="auth-container">
+        <section class="auth-card">
+            <div class="logo-container">
+                <h1>Roblox Limiteds Shop</h1>
+                <p class="tagline">Imperial Ether Collection</p>
+            </div>
+            
+            <h2>Verify Your Email</h2>
+            
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <p class="verification-instructions">
+                We've sent a 6-digit verification code to your email address.
+                Please enter it below to complete your registration.
+            </p>
+            
+            <form method="POST" action="{{ url_for('auth.verify_email') }}" novalidate>
+                {{ form.csrf_token }}
+                
+                <div class="form-group">
+                    <label for="code">Verification Code</label>
+                    <input type="text" id="code" name="code" 
+                           pattern="\d{6}" maxlength="6"
+                           required autofocus autocomplete="off"
+                           placeholder="123456">
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    Verify Email
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>
+                    Didn't receive the code?
+                    <a href="{{ url_for('auth.login') }}">Return to login</a>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

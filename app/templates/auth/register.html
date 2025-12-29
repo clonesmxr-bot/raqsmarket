@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Raqs Market</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="grid-pattern"></div>
+        
+        <section class="auth-card">
+            <div class="logo-container">
+                <h1>Raqs Market</h1>
+                <p class="tagline">We love curry</p>
+            </div>
+            
+            <h2>Create Your Account</h2>
+            
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Google OAuth Button -->
+            <div class="oauth-section">
+                <a href="{{ url_for('auth.login_google') }}" class="btn-google">
+                    <i class="fab fa-google"></i>
+                    Sign up with Google
+                </a>
+                <div class="divider">
+                    <span>or register with email</span>
+                </div>
+            </div>
+            
+            <!-- Email/Password Form -->
+            <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+                {{ form.csrf_token }}
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" 
+                           value="{{ request.form.username or '' }}"
+                           required autocomplete="username"
+                           placeholder="Choose a unique username"
+                           pattern="[A-Za-z0-9_]{3,20}"
+                           title="3-20 characters (letters, numbers, underscores)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" 
+                           value="{{ request.form.email or '' }}"
+                           required autocomplete="email"
+                           placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" 
+                               required autocomplete="new-password"
+                               placeholder="Minimum 8 characters"
+                               minlength="8"
+                               pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$"
+                               title="At least 8 characters with 1 letter and 1 number">
+                        <button type="button" class="toggle-password" 
+                                onclick="togglePassword('password')">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <small class="password-hint">At least 8 characters with letters and numbers</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirm_password" name="confirm_password" 
+                               required autocomplete="new-password"
+                               placeholder="Re-enter your password">
+                        <button type="button" class="toggle-password" 
+                                onclick="togglePassword('confirm_password')">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I agree to the 
+                        <a href="#" class="terms-link" onclick="openModal('tosModal'); return false;">Terms of Service</a>
+                        and 
+                        <a href="#" class="terms-link" onclick="openModal('privacyModal'); return false;">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    Create Account
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>
+                    Already have an account?
+                    <a href="{{ url_for('auth.login') }}">Sign In</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="tosModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Terms of Service</h3>
+                <button class="modal-close" onclick="closeModal('tosModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+            <h4>Welcome to Raqs Market</h4>
+            <p>These terms and conditions outline the rules and regulations for the use of Raqs Market's Website, located at [YOUR_WEBSITE_URL_PLACEHOLDER].</p>
+            
+            <h4>License</h4>
+            <p>Unless otherwise stated, Raqs Market and/or its licensors own the intellectual property rights for all material on Raqs Market. All intellectual property rights are reserved.</p>
+            
+            <h4>User Account</h4>
+            <p>You are responsible for maintaining the confidentiality of your account and password and for restricting access to your computer. You agree to accept responsibility for all activities that occur under your account.</p>
+            
+            <h4>Limitation of Liability</h4>
+            <p>In no event shall Raqs Market, nor any of its officers, directors, and employees, be held liable for anything arising out of or in any way connected with your use of this Website.</p>
+            
+            <h4>Content Liability</h4>
+            <p>We shall not be hold responsible for any content that appears on your Website. You agree to protect and defend us against all claims that is rising on your Website.</p>
+            
+            <h4>Contact Information</h4>
+            <p>For any questions regarding these Terms of Service, please contact us at: [YOUR_CONTACT_EMAIL_PLACEHOLDER]</p>
+            
+            <h4>Privacy Policy</h4>
+            <p>Please read our Privacy Policy which also governs your visit to our website.</p>
+            
+            <h4>Changes to Terms</h4>
+            <p>We reserve the right to modify these terms at any time. You should check this page periodically for changes.</p>
+            
+            <h4>Governing Law</h4>
+            <p>These terms are governed by and construed in accordance with the laws of [YOUR_COUNTRY_STATE_PLACEHOLDER].</p>
+        </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Privacy Policy</h3>
+                <button class="modal-close" onclick="closeModal('privacyModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <h4>Information We Collect</h4>
+                <p>We collect information you provide directly to us, such as when you create an account, make a purchase, or contact us for support.</p>
+                
+                <h4>How We Use Your Information</h4>
+                <p>We use the information we collect to:
+                    <ul>
+                        <li>Provide, maintain, and improve our services</li>
+                        <li>Process transactions and send related information</li>
+                        <li>Send you technical notices, updates, and support messages</li>
+                        <li>Respond to your comments and questions</li>
+                    </ul>
+                </p>
+                
+                <h4>Information Sharing</h4>
+                <p>We do not share, sell, rent, or trade your personal information with third parties for their commercial purposes.</p>
+                
+                <h4>Security</h4>
+                <p>We take reasonable measures to help protect your personal information from loss, theft, misuse, and unauthorized access.</p>
+                
+                <h4>Your Choices</h4>
+                <p>You may update, correct, or delete your account information at any time by logging into your account.</p>
+                
+                <h4>Contact Us</h4>
+                <p>If you have any questions about this Privacy Policy, please contact us at placeholderemail_here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.parentElement.querySelector('.toggle-password i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Password validation
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm_password');
+        
+        function validatePassword() {
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity("Passwords don't match");
+            } else {
+                confirmPassword.setCustomValidity('');
+            }
+        }
+        
+        password.addEventListener('change', validatePassword);
+        confirmPassword.addEventListener('keyup', validatePassword);
+    </script>
+</body>
+</html>

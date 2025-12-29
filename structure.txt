@@ -1,50 +1,60 @@
 app/
-  __init__.py
-
-  extensions/
-    database.py
-    login_manager.py
-    csrf.py
-    rate_limiter.py
-
-  models/
-    user.py
-    product.py
-    order.py
-    order_item.py
-    delivery.py
-
-  templates/
-    auth/
-      login.html
-      register.html
-    shop/
-      index.html
-      product.html
-    cart/
-      cart.html
-      checkout.html
-    orders/
-      orders.html
-      order_detail.html
-    admin/
-      dashboard.html
-      products.html
-      product_form.html
-      orders.html
-      order_detail.html
-    webhooks/
-      success.html
-      fail.html
-
-  services/
-    malum_client.py
-
-  static/
-    css/
-    js/
-    images/
-
-config.py
-migrations/
-run.py
+├── __init__.py
+├── auth/
+│   ├── __init__.py
+│   ├── forms.py
+│   └── utils.py
+├── extensions/
+│   ├── database.py
+│   ├── login_manager.py
+│   ├── csrf.py
+│   └── rate_limiter.py
+├── models/
+│   ├── user.py
+│   ├── product.py
+│   ├── order.py
+│   ├── order_item.py
+│   └── delivery.py
+├── templates/
+│   ├── auth/
+│   │   ├── login.html
+│   │   ├── register.html
+│   │   ├── verify_email.html
+│   │   ├── forgot_password.html
+│   │   ├── reset_password.html
+│   │   └── two_factor.html
+│   ├── base.html
+│   ├── shop/
+│   │   ├── index.html
+│   │   └── product.html
+│   ├── cart/
+│   │   ├── cart.html
+│   │   └── checkout.html
+│   ├── orders/
+│   │   ├── orders.html
+│   │   └── order_detail.html
+│   ├── admin/
+│   │   ├── dashboard.html
+│   │   ├── products.html
+│   │   ├── product_form.html
+│   │   ├── orders.html
+│   │   └── order_detail.html
+│   └── webhooks/
+│       ├── success.html
+│       └── fail.html
+├── services/
+│   └── malum_client.py
+└── static/
+    ├── css/
+    │   ├── auth.css
+    │   ├── base.css
+    │   ├── shop.css
+    │   ├── cart.css
+    │   ├── admin.css
+    │   └── webhooks.css
+    ├── js/
+    │   ├── auth.js
+    │   ├── shop.js
+    │   ├── cart.js
+    │   └── admin.js
+    └── images/

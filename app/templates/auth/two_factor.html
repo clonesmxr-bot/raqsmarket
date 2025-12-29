@@ -1,0 +1,70 @@
+<!-- templates/auth/two_factor.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Two-Factor Authentication - Roblox Limiteds Shop</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <main class="auth-container">
+        <section class="auth-card">
+            <div class="logo-container">
+                <h1>Roblox Limiteds Shop</h1>
+                <p class="tagline">Imperial Ether Collection</p>
+            </div>
+            
+            <h2>Two-Factor Authentication</h2>
+            
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <div class="security-alert">
+                <i class="fas fa-shield-alt"></i>
+                <p>We've detected a login attempt from a new device or location.</p>
+            </div>
+            
+            <p class="verification-instructions">
+                For security, please enter the 6-digit verification code we sent to your email.
+            </p>
+            
+            <form method="POST" action="{{ url_for('auth.two_factor') }}" novalidate>
+                {{ form.csrf_token }}
+                
+                <div class="form-group">
+                    <label for="code">Verification Code</label>
+                    <input type="text" id="code" name="code" 
+                           pattern="\d{6}" maxlength="6"
+                           required autofocus autocomplete="off"
+                           placeholder="123456">
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    Verify & Continue
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p class="security-note">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    If you didn't attempt to log in, please 
+                    <a href="{{ url_for('auth.forgot_password') }}">reset your password</a>
+                    immediately.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
